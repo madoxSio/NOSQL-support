@@ -34,6 +34,20 @@ services:
       node-installer:
         condition: service_completed_successfully
 
+  app-valkey:
+    image: node:24-alpine
+    working_dir: /home/node/project
+    volumes:
+      - .:/home/node/project
+    command: npm run dev:valkey
+    environment:
+      VALKEY_HOST: valkey
+    depends_on:
+      valkey:
+        condition: service_started
+      node-installer:
+        condition: service_completed_successfully
+
   postgres:
     image: postgres:18-alpine
     environment:
@@ -58,6 +72,14 @@ services:
       - mongo_data:/data/db
       - ./database/mongo:/docker-entrypoint-initdb.d:ro
 
+  valkey:
+    image: valkey/valkey:9.1.2-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - valkey_data:/data
+
 volumes:
   postgres_data:
   mongo_data:
+  valkey_data:
