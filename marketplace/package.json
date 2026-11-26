@@ -2,11 +2,13 @@
   "type": "module",
   "scripts": {
     "dev:postgres": "tsx --watch src/postgres.ts",
-    "dev:mongo": "tsx --watch src/mongo.ts"
+    "dev:mongo": "tsx --watch src/mongo.ts",
+    "dev:valkey": "tsx --watch src/valkey.ts"
   },
   "dependencies": {
     "postgres": "3.4.9",
-    "mongodb": "7.6.0"
+    "mongodb": "7.6.0",
+    "@valkey/valkey-glide": "2.5.1"
   },
   "devDependencies": {
     "@types/node": "^24",
