@@ -1,4 +1,34 @@
 services:
+  node-installer:
+    image: node:24-alpine
+    working_dir: /home/node/project
+    volumes:
+      - .:/home/node/project
+    command: npm i
+
+  # Écoute les changements de la collection products (change stream)
+  app:
+    image: node:24-alpine
+    working_dir: /home/node/project
+    volumes:
+      - .:/home/node/project
+    command: npm run dev:watch
+    environment:
+      MONGO_URL: mongodb://mongo-1:27017,mongo-2:27017,mongo-3:27017/marketplace?replicaSet=rs0
+      VALKEY_HOST: valkey
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+      valkey:
+        condition: service_started
+      node-installer:
+        condition: service_completed_successfully
+
+  valkey:
+    image: valkey/valkey:9.1.2-alpine
+    ports:
+      - "6379:6379"
+
   mongo-1:
     image: mongo:8.0-noble
     command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
