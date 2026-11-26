@@ -20,6 +20,20 @@ services:
       node-installer:
         condition: service_completed_successfully
 
+  app-mongo:
+    image: node:24-alpine
+    working_dir: /home/node/project
+    volumes:
+      - .:/home/node/project
+    command: npm run dev:mongo
+    environment:
+      MONGO_URL: mongodb://root:password@mongo:27017/marketplace?authSource=admin
+    depends_on:
+      mongo:
+        condition: service_started
+      node-installer:
+        condition: service_completed_successfully
+
   postgres:
     image: postgres:18-alpine
     environment:
@@ -32,5 +46,18 @@ services:
       - postgres_data:/var/lib/postgresql
       - ./database/postgres:/docker-entrypoint-initdb.d:ro
 
+  mongo:
+    image: mongo:8.0-noble
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: marketplace
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./database/mongo:/docker-entrypoint-initdb.d:ro
+
 volumes:
   postgres_data:
+  mongo_data:
