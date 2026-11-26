@@ -1,4 +1,4 @@
-import { GlideClient } from "@valkey/valkey-glide";
+import { GlideClient, TimeUnit } from "@valkey/valkey-glide";
 
 // Exercice : choisir une structure Valkey pour chaque besoin
 const valkey = await GlideClient.createClient({
@@ -43,7 +43,7 @@ console.log(
 await valkey.set(
   "cache:product:1",
   JSON.stringify({ id: "product-1", name: "Laptop Pro 14", price: 1499 }),
-  { expiry: { type: "EX", count: 60 } },
+  { expiry: { type: TimeUnit.Seconds, count: 60 } }, // = EX 60
 );
 console.log("6. cache :", JSON.parse(String(await valkey.get("cache:product:1"))));
 
