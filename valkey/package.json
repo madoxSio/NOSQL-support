@@ -1,0 +1,16 @@
+{
+  "type": "module",
+  "scripts": {
+    "dev:structures": "tsx src/structures.ts",
+    "dev:pubsub": "tsx src/pubsub.ts",
+    "dev:stream": "tsx src/stream.ts"
+  },
+  "dependencies": {
+    "@types/node": "^24",
+    "@valkey/valkey-glide": "2.5.1"
+  },
+  "devDependencies": {
+    "tsx": "4.23.13",
+    "typescript": "7.0.2"
+  }
+}
