@@ -1,0 +1,36 @@
+services:
+  node-installer:
+    image: node:24-alpine
+    working_dir: /home/node/project
+    volumes:
+      - .:/home/node/project
+    command: npm i
+
+  app-postgres:
+    image: node:24-alpine
+    working_dir: /home/node/project
+    volumes:
+      - .:/home/node/project
+    command: npm run dev:postgres
+    environment:
+      POSTGRES_URL: postgres://user:password@postgres:5432/marketplace
+    depends_on:
+      postgres:
+        condition: service_started
+      node-installer:
+        condition: service_completed_successfully
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: marketplace
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./database/postgres:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  postgres_data:
