@@ -1,10 +1,12 @@
 {
   "type": "module",
   "scripts": {
-    "dev:postgres": "tsx --watch src/postgres.ts"
+    "dev:postgres": "tsx --watch src/postgres.ts",
+    "dev:mongo": "tsx --watch src/mongo.ts"
   },
   "dependencies": {
-    "postgres": "3.4.9"
+    "postgres": "3.4.9",
+    "mongodb": "7.6.0"
   },
   "devDependencies": {
     "@types/node": "^24",
