@@ -1,0 +1,29 @@
+services:
+  mongo-1:
+    image: mongo:8.0-noble
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_1_data:/data/db
+
+  mongo-2:
+    image: mongo:8.0-noble
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_2_data:/data/db
+
+  mongo-3:
+    image: mongo:8.0-noble
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27019:27017"
+    volumes:
+      - mongo_3_data:/data/db
+
+volumes:
+  mongo_1_data:
+  mongo_2_data:
+  mongo_3_data:
