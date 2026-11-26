@@ -1,0 +1,14 @@
+{
+  "type": "module",
+  "scripts": {
+    "dev:postgres": "tsx --watch src/postgres.ts"
+  },
+  "dependencies": {
+    "postgres": "3.4.9"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "tsx": "4.23.13",
+    "typescript": "7.0.2"
+  }
+}
